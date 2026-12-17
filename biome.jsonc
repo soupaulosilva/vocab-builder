@@ -1,0 +1,198 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": ["**", "!**/dist", "!**/coverage", "!**/node_modules", "!.claude"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
+    }
+  },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "linter": {
+    "enabled": true,
+    "domains": { "react": "recommended", "test": "recommended" },
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "useExhaustiveDependencies": "error",
+        "useHookAtTopLevel": "error",
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
+        "noUnusedFunctionParameters": "error",
+        "noNestedComponentDefinitions": "error"
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noConsole": { "level": "error", "options": { "allow": ["warn", "error"] } },
+        "noArrayIndexKey": "error",
+        "noDoubleEquals": "error",
+        "noShadow": "error",
+        "noFocusedTests": "error",
+        "noImportCycles": "error"
+      },
+      "style": {
+        "noMagicNumbers": "error",
+        "noNonNullAssertion": "error",
+        "noDefaultExport": "error",
+        "useImportType": "error",
+        "noEnum": "error",
+        "noNamespace": "error",
+        "noNestedTernary": "error",
+        "noParameterAssign": "error",
+        "useBlockStatements": "error",
+        "useConst": "error",
+        "useConsistentTypeDefinitions": { "level": "error", "options": { "style": "interface" } },
+        "useNamingConvention": {
+          "level": "error",
+          "options": {
+            "conventions": [
+              // Variáveis de ambiente (VITE_*) aparecem como chaves de objeto.
+              {
+                "selector": { "kind": "objectLiteralProperty" },
+                "formats": ["camelCase", "CONSTANT_CASE"]
+              }
+            ]
+          }
+        },
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": { "filenameCases": ["camelCase", "PascalCase", "export"] }
+        }
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": { "maxAllowedComplexity": 10 }
+        }
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error",
+        "useExplicitReturnType": "error",
+        "useReactFunctionComponentDefinition": "error",
+        "noTanstackQueryUnstableDeps": "error",
+        "useTanstackQueryExhaustiveDependencies": "error",
+        "noTailwindRawColors": "error",
+        "noTailwindArbitraryValue": "error",
+        "useTailwindSortedClasses": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/features/*/domain/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react-dom",
+                      "@tanstack/*",
+                      "@/shared/http/**",
+                      "**/application/**",
+                      "**/infrastructure/**",
+                      "**/presentation/**"
+                    ],
+                    "message": "O domínio não importa React, HTTP nem outras camadas."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/*/application/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "@tanstack/*", "**/infrastructure/**", "**/presentation/**"],
+                    "message": "Casos de uso não conhecem React, infraestrutura nem apresentação."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/*/presentation/components/**", "src/shared/components/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@tanstack/*",
+                      "**/application/**",
+                      "**/infrastructure/**",
+                      "@/shared/http/**"
+                    ],
+                    "message": "Componentes não buscam dados: recebem tudo por props."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.ts", "**/*.test.tsx", "src/**/testing/**"],
+      "linter": {
+        "rules": {
+          "style": { "noMagicNumbers": "off", "noNonNullAssertion": "off" },
+          "nursery": { "useExplicitReturnType": "off" }
+        }
+      }
+    },
+    {
+      // Código gerado pelo shadcn: mantém o padrão do gerador.
+      "includes": ["src/shared/components/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": { "filenameCases": ["kebab-case"] }
+            }
+          },
+          "nursery": { "useExplicitReturnType": "off", "noTailwindArbitraryValue": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["*.config.ts"],
+      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    }
+  ]
+}

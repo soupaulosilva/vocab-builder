@@ -1,0 +1,85 @@
+/*
+ * Configuração do tema. Único lugar com cores, fontes, raios e sombras.
+ * Componentes usam só as classes semânticas geradas aqui (bg-primary, shadow-card...).
+ */
+:root {
+  /* Marca */
+  --brand-primary: #2b3a8c;
+  --brand-primary-strong: #1f2b6b;
+  --brand-primary-soft: #eef0fb;
+  --brand-secondary: #0f766e;
+  --brand-secondary-strong: #0b5a54;
+  --brand-secondary-soft: #e6f4f2;
+  --brand-tertiary: #f59e0b;
+  --brand-tertiary-strong: #d97706;
+  --brand-tertiary-soft: #fef3c7;
+
+  /* Superfícies no estilo iOS */
+  --background: #f2f2f7;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --muted: #e5e5ea;
+  --muted-foreground: #475569;
+  --border: #e5e5ea;
+  --input: #d1d1d6;
+
+  /* Tokens usados pelos componentes do shadcn */
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: #ffffff;
+  --tertiary: var(--brand-tertiary);
+  --tertiary-foreground: #78350f;
+  --accent: var(--brand-primary-soft);
+  --accent-foreground: var(--brand-primary);
+  --destructive: #b91c1c;
+  --ring: var(--brand-primary);
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--brand-primary-strong);
+  --color-primary-soft: var(--brand-primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-strong: var(--brand-secondary-strong);
+  --color-secondary-soft: var(--brand-secondary-soft);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-tertiary-strong: var(--brand-tertiary-strong);
+  --color-tertiary-soft: var(--brand-tertiary-soft);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 6px);
+  --radius-lg: calc(var(--radius) - 4px);
+  --radius-xl: var(--radius);
+}
+
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
+}
+
+/* Respiro inferior que respeita a área segura do iPhone (barra de gestos). */
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}

@@ -1,0 +1,29 @@
+# dependências
+node_modules
+
+# build e relatórios
+dist
+dist-ssr
+coverage
+.vitest
+*.tsbuildinfo
+
+# ambiente
+.env
+.env.local
+.env.*.local
+
+# logs
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# editor e sistema
+.DS_Store
+.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Netlify
+.netlify
